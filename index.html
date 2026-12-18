@@ -4,18 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Countdoor</title>
+<meta name="description" content="Countdoor is a countdown calendar app with a door to open every day. Help, contact, privacy policy and terms of use.">
+<meta name="theme-color" content="#b3261e">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="band">
+  <div class="lights" aria-hidden="true"></div>
+  <div class="band-inner">
+    <div class="band-text">
+      <h1>Countdoor</h1>
+      <p class="lede">A countdown calendar with a door to open every day and one small
+      thing to do behind each door.</p>
+    </div>
+    <img class="tree" src="img/tree.png" alt="" width="176" height="204">
+  </div>
+</header>
+
 <main>
-<h1>Countdoor</h1>
-<p>Countdoor is a countdown calendar app. A new door opens every day with something
-small to do behind it, and a door you miss stays open until you get to it.</p>
-<h2>Support</h2>
-<p>Questions, problems or ideas: <a href="mailto:yardangdev@gmail.com">yardangdev@gmail.com</a>.
-Lost a purchase on a new phone? Open any calendar or Settings and tap
-"Restore purchases".</p>
-<p><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></p>
+<section class="newyear" id="newyear" hidden aria-labelledby="newyear-title">
+  <div class="lights lights-midnight" aria-hidden="true"></div>
+  <h2 id="newyear-title">Until the new year</h2>
+  <div class="tiles" role="timer">
+    <div class="tile" aria-hidden="true"><b data-part="days">00</b><span>days</span></div>
+    <div class="tile" aria-hidden="true"><b data-part="hours">00</b><span>hours</span></div>
+    <div class="tile" aria-hidden="true"><b data-part="minutes">00</b><span>minutes</span></div>
+    <div class="tile" aria-hidden="true"><b data-part="seconds">00</b><span>seconds</span></div>
+  </div>
+  <p data-part="note" hidden></p>
+</section>
+
+<section class="help" aria-labelledby="help">
+  <h2 id="help">Help</h2>
+
+  <details class="door-q">
+    <summary><span class="door"><img src="img/wrapped_gift.png" alt=""></span>
+      Lost a purchase, or moved to a new phone?</summary>
+    <div class="answer"><p>Open any calendar, or Settings, and tap “Restore purchases”. Use
+    the same Apple ID or Google account you bought it with. Your opened doors are saved on
+    the phone itself, so they come along when you set up the new phone from a backup.</p></div>
+  </details>
+
+  <details class="door-q pine">
+    <summary><span class="door"><img src="img/notifications.png" alt=""></span>
+      No reminder came?</summary>
+    <div class="answer"><p>Countdoor reminds you once a day, at the time set in Settings
+    under Reminders. If nothing arrives, check that notifications for Countdoor are on in
+    your phone’s settings. On Android, battery saving can make a reminder a few minutes
+    late.</p></div>
+  </details>
+
+  <details class="door-q">
+    <summary><span class="door"><img src="img/circled_date.png" alt=""></span>
+      Can I open every door now?</summary>
+    <div class="answer"><p>Yes. In Settings, under Calendars, turn on “Open every door
+    now” and doors stop waiting for their day. A calendar you haven’t bought still keeps
+    its later doors locked. Turn it off and the doors you haven’t opened wait again.</p></div>
+  </details>
+
+  <details class="door-q pine">
+    <summary><span class="door"><img src="img/bookshelf.png" alt=""></span>
+      A door that isn’t for you?</summary>
+    <div class="answer"><p>Tap “Not for me?” under the door. In a calendar you bought you
+    can swap it for a different door, one door a day, or skip it.</p></div>
+  </details>
+
+  <details class="door-q">
+    <summary><span class="door"><img src="img/hot_chocolate.png" alt=""></span>
+      Missed a day?</summary>
+    <div class="answer"><p>Nothing is lost. A door you miss stays open, and you can open
+    the doors you missed in any order.</p></div>
+  </details>
+
+  <details class="door-q pine">
+    <summary><span class="door"><img src="img/unsubscribe.png" alt=""></span>
+      How do I turn off usage stats?</summary>
+    <div class="answer"><p>In Settings, under Privacy, turn off “Share anonymous usage
+    stats”. The app stops sending them and forgets its random identifier. The
+    <a href="privacy.html">privacy policy</a> lists what they include.</p></div>
+  </details>
+</section>
+
+<section class="contact" aria-labelledby="contact">
+  <h2 id="contact">Write to us</h2>
+  <p>Questions, problems or ideas:
+  <a href="mailto:yardangdev@gmail.com">yardangdev@gmail.com</a>.</p>
+</section>
 </main>
+
+<footer>
+  <nav aria-label="Pages">
+    <a href="./" aria-current="page">Support</a>
+    <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of use</a>
+  </nav>
+  <p>Countdoor is published by Yardang.</p>
+</footer>
+
+<script>
+// The countdown to midnight on January 1 in the visitor's own time zone, as in
+// the app. It shows from November; on January 1 to 14 it says happy new year.
+(() => {
+  const card = document.getElementById("newyear");
+  const title = card.querySelector("h2");
+  const tiles = card.querySelector(".tiles");
+  const note = card.querySelector('[data-part="note"]');
+  const parts = ["days", "hours", "minutes", "seconds"].map(
+    (name) => card.querySelector(`[data-part="${name}"]`));
+  const units = [["day", "days"], ["hour", "hours"], ["minute", "minutes"], ["second", "seconds"]];
+
+  function show() {
+    const now = new Date();
+    const year = now.getFullYear();
+    if (now.getMonth() === 0 && now.getDate() <= 14) {
+      card.hidden = false;
+      card.classList.add("happy");
+      title.textContent = `Happy ${year}`;
+      tiles.hidden = true;
+      note.hidden = false;
+      note.textContent = "The countdown is over. Thank you for opening the doors with us.";
+      return false;
+    }
+    if (now.getMonth() < 10) {
+      card.hidden = true;
+      return false;
+    }
+    const next = year + 1;
+    const left = Math.max(0, Math.floor((new Date(next, 0, 1) - now) / 1000));
+    const values = [Math.floor(left / 86400), Math.floor(left / 3600) % 24,
+      Math.floor(left / 60) % 60, left % 60];
+    values.forEach((value, i) => {
+      parts[i].textContent = String(value).padStart(2, "0");
+      parts[i].nextElementSibling.textContent = units[i][value === 1 ? 0 : 1];
+    });
+    tiles.setAttribute("aria-label", `${values[0]} ${units[0][values[0] === 1 ? 0 : 1]}, ` +
+      `${values[1]} ${units[1][values[1] === 1 ? 0 : 1]} and ` +
+      `${values[2]} ${units[2][values[2] === 1 ? 0 : 1]} left`);
+    title.textContent = `Until ${next}`;
+    if (next === 2027) {
+      const day = now.getDate() - 21;
+      note.textContent = now.getMonth() === 11 && day >= 1
+        ? `Countdown to 2027 has a door for each of the last ten days of the year. Today is door ${day}.`
+        : "Countdown to 2027 has a door for each of the last ten days of the year, from December 22.";
+      note.hidden = false;
+    }
+    card.hidden = false;
+    return true;
+  }
+
+  (function tick() {
+    if (show()) setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
+  })();
+})();
+</script>
 </body>
 </html>
